@@ -33,7 +33,9 @@
 
                     const isTheatricalRecent = daysSinceTheatrical !== null && daysSinceTheatrical <= 21;
 
-                    const canFollow = streamingDateMidnight !== null || isTheatricalRecent;
+                    // Only allow following if movie hasn't been released yet
+                    const canFollow = (streamingDateMidnight && streamingDateMidnight > now) || 
+                                    (theatricalDateMidnight && theatricalDateMidnight > now);
 
                     let displayDate = 'Coming Soon';
                     if (streamingDateMidnight) {
